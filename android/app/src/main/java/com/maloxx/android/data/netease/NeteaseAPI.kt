@@ -33,7 +33,7 @@ import kotlinx.serialization.serializer
  * High-level NetEase Cloud Music API. Ported from
  * MeloX/Core/Networking/NeteaseAPI.swift. All routes go through EAPI.
  */
-class NeteaseAPI(
+class NeteaseAPI internal constructor(
     private val settings: com.maloxx.android.data.settings.AppSettings,
     private val client: NeteaseDirectClient
 ) {

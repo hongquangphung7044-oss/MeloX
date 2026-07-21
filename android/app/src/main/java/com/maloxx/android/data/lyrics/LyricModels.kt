@@ -12,7 +12,7 @@ data class LyricSyllable(
 
 data class LyricLine(
     val time: Double,
-    val duration: Double?,
+    val duration: Double? = null,
     val text: String,
     val syllables: List<LyricSyllable> = emptyList(),
     val translation: String? = null

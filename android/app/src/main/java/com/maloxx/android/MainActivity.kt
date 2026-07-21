@@ -73,11 +73,11 @@ private fun MeloXApp() {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
     val scope = rememberCoroutineScope()
+    val container = (LocalContext.current.applicationContext as MeloXApplication).container
 
     val onPlaySong: (Song, List<Song>) -> Unit = { song, songs ->
         scope.launch {
-            (LocalContext.current.applicationContext as MeloXApplication)
-                .container.player.play(song, songs)
+            container.player.play(song, songs)
         }
     }
 
@@ -88,7 +88,6 @@ private fun MeloXApp() {
             Column {
                 // Mini player sits just above the tab bar; hide it inside the
                 // full-screen now-playing screen.
-                val container = (LocalContext.current.applicationContext as MeloXApplication).container
                 val state by container.player.state.collectAsState()
                 if (state.currentSong != null && currentRoute != "nowPlaying") {
                     MiniPlayer(onClick = onOpenNowPlaying)

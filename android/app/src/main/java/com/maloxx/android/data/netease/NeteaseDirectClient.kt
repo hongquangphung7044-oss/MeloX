@@ -70,7 +70,7 @@ internal class NeteaseDirectClient(
             form = mapOf("params" to params),
             userAgent = userAgent,
             cookieHeaderOverride = cookieHeader,
-            serializer
+            serializer = serializer
         )
     }
 

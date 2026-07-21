@@ -210,7 +210,7 @@ fun TrackRow(
         Text(
             text = song.durationText,
             style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceDim
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
@@ -263,7 +263,7 @@ fun EmptyState(message: String, modifier: Modifier = Modifier) {
             Icon(
                 Icons.Rounded.Album,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceDim,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(48.dp)
             )
             Spacer(Modifier.height(12.dp))

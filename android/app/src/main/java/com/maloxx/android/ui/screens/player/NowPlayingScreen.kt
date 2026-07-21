@@ -169,7 +169,7 @@ fun NowPlayingScreen(onClose: () -> Unit) {
                         icon,
                         contentDescription = state.repeatMode.title,
                         tint = if (state.repeatMode == RepeatMode.OFF)
-                            MaterialTheme.colorScheme.onSurfaceDim
+                            MaterialTheme.colorScheme.onSurfaceVariant
                         else MaterialTheme.colorScheme.primary
                     )
                 }
@@ -200,7 +200,7 @@ fun NowPlayingScreen(onClose: () -> Unit) {
                         contentDescription = "随机",
                         tint = if (state.isShuffled)
                             MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.onSurfaceDim
+                        else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }

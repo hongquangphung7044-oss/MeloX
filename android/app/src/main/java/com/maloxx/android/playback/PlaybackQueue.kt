@@ -58,9 +58,9 @@ class PlaybackQueue {
         }
     }
 
-    fun replace(songs: List<Song>, startingAt index: Int) {
+    fun replace(songs: List<Song>, startIndex: Int) {
         this.songs = songs
-        currentIndex = if (songs.isEmpty()) 0 else index.coerceIn(0, songs.size - 1)
+        currentIndex = if (songs.isEmpty()) 0 else startIndex.coerceIn(0, songs.size - 1)
         if (isShuffled) rebuildShuffleOrder()
     }
 

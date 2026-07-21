@@ -6,15 +6,25 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.items as gridItems
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import com.maloxx.android.MeloXApplication
 import com.maloxx.android.data.model.LoadingPhase
 import com.maloxx.android.data.model.Playlist
 import com.maloxx.android.ui.components.ErrorState
@@ -39,8 +49,7 @@ private val EXPLORE_CATEGORIES = listOf(
 
 @Composable
 fun ExploreScreen(onNavigatePlaylist: (Int) -> Unit) {
-    val container = androidx.compose.ui.platform.LocalContext.current.applicationContext
-        as com.maloxx.android.MeloXApplication
+    val container = LocalContext.current.applicationContext as MeloXApplication
     val api = container.container.api
 
     var phase by remember { mutableStateOf(LoadingPhase.Loading) }
@@ -78,7 +87,7 @@ fun ExploreScreen(onNavigatePlaylist: (Int) -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(playlists) { playlist ->
+                gridItems(playlists) { playlist ->
                     PlaylistCard(
                         playlist = playlist,
                         onClick = { onNavigatePlaylist(playlist.id) },
@@ -96,24 +105,24 @@ private fun CategoryChips(
     selected: String,
     onSelect: (String) -> Unit
 ) {
-    androidx.compose.foundation.lazy.LazyRow(
+    LazyRow(
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         items(categories) { category ->
             val isSelected = category == selected
-            androidx.compose.material3.AssistChip(
+            AssistChip(
                 onClick = { onSelect(category) },
-                label = { androidx.compose.material3.Text(category) },
-                colors = androidx.compose.material3.AssistChipDefaults.assistChipColors(
+                label = { Text(category) },
+                colors = AssistChipDefaults.assistChipColors(
                     containerColor = if (isSelected)
-                        androidx.compose.material3.MaterialTheme.colorScheme.primary
+                        MaterialTheme.colorScheme.primary
                     else
-                        androidx.compose.material3.MaterialTheme.colorScheme.surfaceVariant,
+                        MaterialTheme.colorScheme.surfaceVariant,
                     labelColor = if (isSelected)
-                        androidx.compose.material3.MaterialTheme.colorScheme.onPrimary
+                        MaterialTheme.colorScheme.onPrimary
                     else
-                        androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant
+                        MaterialTheme.colorScheme.onSurfaceVariant
                 )
             )
         }

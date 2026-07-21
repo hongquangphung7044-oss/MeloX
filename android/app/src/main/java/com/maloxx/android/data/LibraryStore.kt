@@ -202,12 +202,12 @@ class LibraryStore(
         }
     }
 
-    suspend fun add(song: Song, to playlist: Playlist) {
+    suspend fun add(song: Song, toPlaylist: Playlist) {
         if (!isLoggedIn) throw APIException.NotLoggedIn
-        if (playlist.creator?.userID != _state.value.profile?.id) {
+        if (toPlaylist.creator?.userID != _state.value.profile?.id) {
             throw IllegalStateException("只能向自己创建的歌单添加歌曲。")
         }
-        api.addSong(song.id, playlist.id)
+        api.addSong(song.id, toPlaylist.id)
     }
 
     fun clearAccountData() {

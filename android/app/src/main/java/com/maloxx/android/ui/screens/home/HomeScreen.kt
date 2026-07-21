@@ -41,6 +41,7 @@ import com.maloxx.android.ui.navigation.artistRoute
 import com.maloxx.android.ui.navigation.dailySongsRoute
 import com.maloxx.android.ui.navigation.newAlbumsRoute
 import com.maloxx.android.ui.navigation.playlistRoute
+import kotlinx.coroutines.async
 
 @Composable
 fun HomeScreen(
@@ -69,10 +70,10 @@ fun HomeScreen(
         if (phase == LoadingPhase.Loaded && hasContent) return@LaunchedEffect
         if (!hasContent) phase = LoadingPhase.Loading
         try {
-            val recsDeferred = kotlinx.coroutines.async { api.recommendedPlaylists(12) }
-            val albumsDeferred = kotlinx.coroutines.async { runCatching { api.newAlbums(10) }.getOrNull() }
-            val chartsDeferred = kotlinx.coroutines.async { runCatching { api.toplists() }.getOrNull() }
-            val artistsDeferred = kotlinx.coroutines.async { runCatching { api.topArtists() }.getOrNull() }
+            val recsDeferred = async { api.recommendedPlaylists(12) }
+            val albumsDeferred = async { runCatching { api.newAlbums(10) }.getOrNull() }
+            val chartsDeferred = async { runCatching { api.toplists() }.getOrNull() }
+            val artistsDeferred = async { runCatching { api.topArtists() }.getOrNull() }
 
             recommended = recsDeferred.await()
             albums = albumsDeferred.await() ?: emptyList()
