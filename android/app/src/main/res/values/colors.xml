@@ -1,0 +1,8 @@
+<resources>
+    <color name="melo_red">#E60026</color>
+    <color name="melo_red_dark">#B8001F</color>
+    <color name="melo_background">#000000</color>
+    <color name="melo_surface">#1A1A1A</color>
+    <color name="melo_on_background">#FFFFFF</color>
+    <color name="melo_on_surface">#FFFFFF</color>
+</resources>
